@@ -47,7 +47,7 @@ export function Footer() {
     <div className="bg-white">
       <footer
         id="footer"
-        className="relative overflow-hidden rounded-t-[32px] border-t border-[#7ee0e6]/30 bg-[#04191e] text-white shadow-[0_-20px_50px_-28px_rgba(4,25,30,0.45)] sm:rounded-t-[48px] xl:rounded-t-[60px]"
+        className="relative overflow-hidden rounded-t-[32px] border-t border-[#7ee0e6]/30 bg-[#04191e] text-white sm:rounded-t-[48px] xl:rounded-t-[60px]"
       >
         {/* Top rim glow */}
         <span
@@ -63,13 +63,13 @@ export function Footer() {
           <div className={PAGE_CONTAINER}>
             <Stagger stagger={0.12} className="mx-auto grid max-w-[1160px] items-stretch gap-8 md:grid-cols-[0.78fr_1.44fr_0.92fr] lg:gap-8">
               {/* Quick links */}
-              <StaggerItem>
+              <StaggerItem className="order-2 md:order-1">
                 <Heading>{FOOTER.quickLinksTitle}</Heading>
                 <LinkList links={FOOTER.quickLinks} />
               </StaggerItem>
 
               {/* Logo & socials */}
-              <StaggerItem className="flex flex-col items-center justify-center gap-4 text-center">
+              <StaggerItem className="order-1 flex flex-col items-center justify-center gap-4 text-center md:order-2">
                 <Float amount={4} duration={5}>
                   <Logo light className="mx-auto w-[clamp(220px,24vw,430px)] max-w-full" />
                 </Float>
@@ -94,7 +94,7 @@ export function Footer() {
               </StaggerItem>
 
               {/* Contact */}
-              <StaggerItem className="md:max-w-[320px] md:justify-self-end">
+              <StaggerItem className="order-3 md:max-w-[320px] md:justify-self-end">
                 <Heading>{FOOTER.contactTitle}</Heading>
                 <StaggerList stagger={0.08} className="mt-3.5 space-y-3">
                   <ContactRow icon="pin" value={BRAND.address} />
@@ -108,7 +108,17 @@ export function Footer() {
               <p>
                 {FOOTER.copyright}{" "}
                 <span className="mx-1.5 text-white/30" aria-hidden="true">|</span>
-                <span className="font-medium text-[#7ee0e6]">{FOOTER.designedBy}</span>
+                <span className="font-medium text-[#7ee0e6]">
+                  {FOOTER.designedBy}{" "}
+                  <a
+                    href={FOOTER.designedByLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-[#7ee0e6]/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white active:text-white"
+                  >
+                    {FOOTER.designedByLink.label}
+                  </a>
+                </span>
               </p>
             </div>
           </div>

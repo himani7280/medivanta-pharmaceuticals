@@ -111,7 +111,12 @@ function NavBarContent({ sticky, active, open, onLogoClick, onCtaClick, onToggle
         <a
           href={NAV_CTA.href}
           onClick={onCtaClick}
-          className="group hidden h-[38px] items-center gap-2 rounded-full border border-[#7ee0e6]/45 bg-[linear-gradient(180deg,rgba(78,196,204,0.34)_0%,rgba(22,102,110,0.52)_100%)] px-5 text-[14px] font-medium text-white shadow-[0_0_24px_rgba(79,227,214,0.32),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#7ee0e6]/75 hover:bg-[linear-gradient(180deg,rgba(92,214,222,0.44)_0%,rgba(26,120,128,0.62)_100%)] hover:shadow-[0_0_34px_rgba(79,227,214,0.52)] active:scale-[0.97] active:border-[#7ee0e6]/75 active:bg-[linear-gradient(180deg,rgba(92,214,222,0.44)_0%,rgba(26,120,128,0.62)_100%)] sm:inline-flex lg:h-[42px] lg:px-6 lg:text-[14.5px] 2xl:h-[46px]"
+          aria-current={active === NAV_CTA.href ? "location" : undefined}
+          className={`group hidden h-[38px] items-center gap-2 rounded-full border px-5 text-[14px] font-medium text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 active:scale-[0.97] sm:inline-flex lg:h-[42px] lg:px-6 lg:text-[14.5px] 2xl:h-[46px] ${
+            active === NAV_CTA.href
+              ? "border-[#7ee0e6] bg-[linear-gradient(135deg,#0f8f84_0%,#14b8a6_55%,#1db37a_100%)] shadow-[0_0_34px_rgba(79,227,214,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] ring-2 ring-[#7ee0e6]/45"
+              : "border-[#7ee0e6]/45 bg-[linear-gradient(180deg,rgba(78,196,204,0.34)_0%,rgba(22,102,110,0.52)_100%)] shadow-[0_0_24px_rgba(79,227,214,0.32),inset_0_1px_0_rgba(255,255,255,0.28)] hover:border-[#7ee0e6]/75 hover:bg-[linear-gradient(180deg,rgba(92,214,222,0.44)_0%,rgba(26,120,128,0.62)_100%)] hover:shadow-[0_0_34px_rgba(79,227,214,0.52)] active:border-[#7ee0e6]/75 active:bg-[linear-gradient(180deg,rgba(92,214,222,0.44)_0%,rgba(26,120,128,0.62)_100%)]"
+          }`}
         >
           {NAV_CTA.label}
           <ArrowRightIcon size={20} className="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1" />
@@ -141,7 +146,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
 
-  /* Reveal sticky navbar after hero scrolls out */
+  /* Reveal sticky navbar after hero scrolls out (account for scroll-padding-top on #about) */
   useEffect(() => {
     const checkPastHome = () => {
       const homeEl = document.getElementById("home");
@@ -149,14 +154,18 @@ export function Navbar() {
         setPastHome(window.scrollY > 500);
         return;
       }
-      setPastHome(homeEl.getBoundingClientRect().bottom <= 0);
+      const scrollPaddingTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const threshold = Math.max(scrollPaddingTop, 104) + 16;
+      setPastHome(homeEl.getBoundingClientRect().bottom <= threshold);
     };
     checkPastHome();
     window.addEventListener("scroll", checkPastHome, { passive: true });
     window.addEventListener("resize", checkPastHome, { passive: true });
+    window.addEventListener("hashchange", checkPastHome);
     return () => {
       window.removeEventListener("scroll", checkPastHome);
       window.removeEventListener("resize", checkPastHome);
+      window.removeEventListener("hashchange", checkPastHome);
     };
   }, []);
 
@@ -166,7 +175,7 @@ export function Navbar() {
       (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          setActive(entry.target.id === "contact" ? "#home" : `#${entry.target.id}`);
+          setActive(`#${entry.target.id}`);
         }),
       { rootMargin: "-45% 0px -50% 0px" }
     );
@@ -174,8 +183,8 @@ export function Navbar() {
       const el = document.getElementById(link.href.slice(1));
       if (el) observer.observe(el);
     });
-    const contactEl = document.getElementById("contact");
-    if (contactEl) observer.observe(contactEl);
+    const ctaEl = document.getElementById(NAV_CTA.href.slice(1));
+    if (ctaEl) observer.observe(ctaEl);
     return () => observer.disconnect();
   }, []);
 
@@ -190,8 +199,12 @@ export function Navbar() {
     };
   }, [open]);
 
-  const handleLogoClick = () => setOpen(false);
-  const handleCtaClick = () => setActive("#home");
+  const closeDrawer = () => {
+    document.body.style.overflow = "";
+    setOpen(false);
+  };
+  const handleLogoClick = () => closeDrawer();
+  const handleCtaClick = () => setActive(NAV_CTA.href);
   const handleToggle = () => setOpen((v) => !v);
 
   return (
@@ -261,7 +274,7 @@ export function Navbar() {
               className="fixed inset-y-0 left-0 z-[60] flex w-[min(82vw,320px)] flex-col overflow-y-auto overscroll-contain border-r border-[#7ee0e6]/25 bg-[linear-gradient(180deg,#052128_0%,#04191e_55%,#020d10_100%)] px-4 pb-6 pt-5 text-white shadow-[24px_0_60px_-16px_rgba(0,0,0,0.75)] xl:hidden"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <a href="#home" onClick={() => setOpen(false)} aria-label={HEADER.homeAriaLabel}>
+                <a href="#home" onClick={closeDrawer} aria-label={HEADER.homeAriaLabel}>
                   <Logo light className="w-[150px]" />
                 </a>
                 <button
@@ -282,7 +295,7 @@ export function Navbar() {
                       <motion.li key={link.id} variants={drawerItem}>
                         <a
                           href={link.href}
-                          onClick={() => setOpen(false)}
+                          onClick={closeDrawer}
                           className={`group flex items-center gap-3 rounded-xl border px-3.5 py-2.5 backdrop-blur transition duration-300 active:scale-[0.98] ${
                             isActive
                               ? "border-[#7ee0e6]/55 bg-white/12 text-[#7ee0e6]"
@@ -309,11 +322,16 @@ export function Navbar() {
                 <motion.a
                   variants={drawerItem}
                   href={NAV_CTA.href}
+                  aria-current={active === NAV_CTA.href ? "location" : undefined}
                   onClick={() => {
-                    setActive("#home");
-                    setOpen(false);
+                    setActive(NAV_CTA.href);
+                    closeDrawer();
                   }}
-                  className="mt-5 inline-flex h-[46px] w-full items-center justify-center gap-2.5 rounded-full border border-[#7ee0e6]/45 bg-[linear-gradient(180deg,rgba(78,196,204,0.36)_0%,rgba(22,102,110,0.58)_100%)] text-[15px] font-medium text-white shadow-[0_0_24px_rgba(79,227,214,0.3)] active:scale-[0.98]"
+                  className={`mt-5 inline-flex h-[46px] w-full items-center justify-center gap-2.5 rounded-full border text-[15px] font-medium text-white active:scale-[0.98] ${
+                    active === NAV_CTA.href
+                      ? "border-[#7ee0e6] bg-[linear-gradient(135deg,#0f8f84_0%,#14b8a6_55%,#1db37a_100%)] shadow-[0_0_28px_rgba(79,227,214,0.55)] ring-2 ring-[#7ee0e6]/45"
+                      : "border-[#7ee0e6]/45 bg-[linear-gradient(180deg,rgba(78,196,204,0.36)_0%,rgba(22,102,110,0.58)_100%)] shadow-[0_0_24px_rgba(79,227,214,0.3)]"
+                  }`}
                 >
                   {NAV_CTA.label}
                   <ArrowRightIcon size={17} />

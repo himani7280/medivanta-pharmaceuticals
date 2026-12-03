@@ -108,7 +108,7 @@ const SECTION_REGISTRY: Record<string, () => ReactNode> = {
   Products: () => <ProductsRail />,
 
   HowItWorks: () => (
-    <section id="process" className={`${SECTION} bg-white`}>
+    <section id="how-it-works" className={`${SECTION} bg-white`}>
       <div className={CONTAINER}>
         <SectionHeading eyebrow={process.eyebrow} plain={process.titlePlain} accent={process.titleAccent} text={process.text} />
         <Process />
@@ -117,7 +117,7 @@ const SECTION_REGISTRY: Record<string, () => ReactNode> = {
   ),
 
   Research: () => (
-    <section id="research" className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#0f6a6b_0%,#0b3a58_45%,#071d36_100%)] ${SECTION} text-white`}>
+    <section id="innovation-and-rd" className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#0f6a6b_0%,#0b3a58_45%,#071d36_100%)] ${SECTION} text-white`}>
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_70%_50%,#000_10%,transparent_70%)]" aria-hidden="true" />
       <div className={`${CONTAINER} grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16`}>
         <div>
@@ -258,13 +258,13 @@ const SECTION_REGISTRY: Record<string, () => ReactNode> = {
   ),
 
   Contact: () => (
-    <section id="contact" className={`${SECTION} bg-white`}>
+    <section id="get-in-touch" className={`${SECTION} bg-white`}>
       <div className={CONTAINER}>
         <SectionHeading eyebrow={contact.eyebrow} plain={contact.titlePlain} accent={contact.titleAccent} text={contact.text} />
 
         <Stagger stagger={0.12} className={HEADING_TO_CONTENT}>
           <StaggerItem>
-            <div className="grid overflow-hidden rounded-[32px] bg-white shadow-[0_44px_80px_-36px_rgba(11,43,75,0.65)] ring-1 ring-[#0b2b4b]/10 lg:grid-cols-[1.18fr_0.82fr]">
+            <div className="grid overflow-hidden rounded-[32px] bg-white ring-1 ring-[#0b2b4b]/10 lg:grid-cols-[1.18fr_0.82fr]">
               {/* Enquiry form */}
               <div className="p-5 sm:p-7 lg:p-8 xl:p-9 2xl:p-11">
                 <ContactForm />

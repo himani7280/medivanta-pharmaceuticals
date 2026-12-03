@@ -140,17 +140,17 @@ export function ProductsRail() {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    const contactEl = document.getElementById("contact");
+    const contactEl = document.getElementById("get-in-touch");
     if (contactEl) {
       const top = Math.max(0, contactEl.getBoundingClientRect().top + window.scrollY - 96);
       window.scrollTo({ top, behavior: "smooth" });
-      window.history.replaceState(null, "", "#contact");
+      window.history.replaceState(null, "", "#get-in-touch");
     }
   };
 
   return (
     <section
-      id="products"
+      id="our-products"
       ref={ref}
       className="relative bg-[radial-gradient(ellipse_at_80%_15%,#0c4d54_0%,#05222c_48%,#020e14_100%)] py-9 text-white sm:py-11 lg:h-[420svh] lg:py-0"
     >

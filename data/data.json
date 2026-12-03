@@ -98,17 +98,17 @@
                 {
                   "id": "nav-products",
                   "label": "Our Products",
-                  "href": "#products"
+                  "href": "#our-products"
                 },
                 {
                   "id": "nav-process",
                   "label": "How It Works",
-                  "href": "#process"
+                  "href": "#how-it-works"
                 },
                 {
                   "id": "nav-research",
                   "label": "Innovation & R&D",
-                  "href": "#research"
+                  "href": "#innovation-and-rd"
                 },
                 {
                   "id": "nav-quality",
@@ -123,7 +123,7 @@
               ],
               "cta": {
                 "label": "Get In Touch",
-                "href": "#contact"
+                "href": "#get-in-touch"
               },
               "quickActions": {
                 "callLabel": "Call us",
@@ -151,17 +151,17 @@
                 {
                   "id": "footer-products",
                   "label": "Our Products",
-                  "href": "#products"
+                  "href": "#our-products"
                 },
                 {
                   "id": "footer-process",
                   "label": "How It Works",
-                  "href": "#process"
+                  "href": "#how-it-works"
                 },
                 {
                   "id": "footer-research",
                   "label": "Innovation & R&D",
-                  "href": "#research"
+                  "href": "#innovation-and-rd"
                 },
                 {
                   "id": "footer-quality",
@@ -201,7 +201,11 @@
                 }
               ],
               "copyright": "Copyright © 2026 MediVanta Pharmaceuticals. All Rights Reserved.",
-              "designedBy": "Designed by Lestow"
+              "designedBy": "Designed by",
+              "designedByLink": {
+                "label": "Lestow",
+                "href": "https://lestow.com"
+              }
             }
           }
         }
@@ -245,7 +249,7 @@
             "imageAlt": "Sterile clear glass pharmaceutical ampoules and vials illuminated in teal studio lighting",
             "primary": {
               "label": "Explore Products",
-              "href": "#products"
+              "href": "#our-products"
             }
           }
         }
@@ -297,7 +301,7 @@
             "titleAccent": "stage of care",
             "text": "A broad, growing portfolio across dosage forms and therapeutic areas, manufactured to the strictest global standards.",
             "ctaLabel": "Enquire now",
-            "ctaHref": "#contact",
+            "ctaHref": "#get-in-touch",
             "items": [
               {
                 "id": "product-tablets",
