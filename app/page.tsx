@@ -117,7 +117,7 @@ const SECTION_REGISTRY: Record<string, () => ReactNode> = {
   ),
 
   Research: () => (
-    <section id="innovation-and-rd" className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#0f6a6b_0%,#0b3a58_45%,#071d36_100%)] ${SECTION} text-white`}>
+    <section id="innovation" className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#0f6a6b_0%,#0b3a58_45%,#071d36_100%)] ${SECTION} text-white`}>
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_70%_50%,#000_10%,transparent_70%)]" aria-hidden="true" />
       <div className={`${CONTAINER} grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16`}>
         <div>

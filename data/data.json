@@ -107,8 +107,8 @@
                 },
                 {
                   "id": "nav-research",
-                  "label": "Innovation & R&D",
-                  "href": "#innovation-and-rd"
+                  "label": "Innovation",
+                  "href": "#innovation"
                 },
                 {
                   "id": "nav-quality",
@@ -160,8 +160,8 @@
                 },
                 {
                   "id": "footer-research",
-                  "label": "Innovation & R&D",
-                  "href": "#innovation-and-rd"
+                  "label": "Innovation",
+                  "href": "#innovation"
                 },
                 {
                   "id": "footer-quality",
